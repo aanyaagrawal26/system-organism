@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Distributed System Simulator ⚙️
 
-## Getting Started
+An interactive visual simulator that demonstrates how failures propagate
+through distributed systems and microservice architectures in real time.
 
-First, run the development server:
+This project models **cascading failures**, **service stress**, and **recovery**
+patterns inspired by real-world SRE and DevOps incidents.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 What This Project Demonstrates
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- How failures in one service impact dependent services
+- Cascading failure behavior (AUTH → API → DB)
+- Stress accumulation and gradual recovery
+- Real-time system state visualization
+- Event-based system logging (similar to monitoring tools)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This is **not a game** — it is a **conceptual simulation** of production-like
+distributed system behavior.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧩 System Architecture
 
-## Learn More
+The simulated system consists of three core services:
 
-To learn more about Next.js, take a look at the following resources:
+- **AUTH** — Authentication & access control service  
+- **API** — Core business logic and request orchestration  
+- **DB** — Persistent data storage layer  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Dependency Flow
+AUTH → API → DB
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Failures propagate automatically across these dependencies.
 
-## Deploy on Vercel
+## 🎮 How to Use
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Use the **System Controls panel** on the left
+2. Inject failures into individual services:
+   - 🔥 Crash AUTH
+   - ⚠️ Overload API
+   - 💥 Stress DB
+3. Observe how stress and failures cascade across the system
+4. Monitor system reactions in the **System Thoughts** panel
+5. Use **Recover System** to gradually restore service health
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🧠 Key Concepts Modeled
+
+- Cascading failures
+- Service health & stress metrics
+- Recovery dynamics
+- Dependency-based failure amplification
+- Observability-style event logging
+
+## 🛠 Tech Stack
+
+- **Next.js** (App Router)
+- **React**
+- **TypeScript**
+- **HTML Canvas API**
+- **Tailwind CSS**
+
+## 📂 Project Structure
+
+app/ → Main application pages & layout
+components/ → UI components (Canvas, Control Panel, Logs)
+engine/ → Core simulation logic & system state
+public/ → Static assets
+
+## 🎯 Why This Project
+
+Modern production systems often fail **not because of a single bug**, but due to
+**cascading effects across distributed services**.
+
+This project was built to:
+- Visualize those failure patterns
+- Improve intuition around system design
+- Demonstrate SRE / DevOps thinking through code
+
+
+## 📌 Future Improvements
+
+- Node hover tooltips (health, stress, dependencies)
+- Auto-demo / replay mode
+- Incident timeline replay
+- Failure wave animations
+- Metrics panel (latency, error rate simulation)
+
+
