@@ -24,3 +24,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+body {
+  background: radial-gradient(circle at top, #0b1220, #05080f 70%);
+  color: #e5e7eb;
+  overflow: hidden;
+}
+canvas {
+  transition: filter 0.4s ease;
+}
+
+body:has(.critical) canvas {
+  filter: saturate(1.4) contrast(1.2);
+}
